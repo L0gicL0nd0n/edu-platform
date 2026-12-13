@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function PhotoPlaceholder({ name }) {
   const initials = name.split(' ').slice(0, 2).map((w) => w[0]).join('');
@@ -13,6 +14,8 @@ function PhotoPlaceholder({ name }) {
 }
 
 export default function LecturerCard({ lecturer }) {
+  console.log("Рендер карточки: " + lecturer.name);
+
   const [open, setOpen] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const useRealPhoto = lecturer.photo && !imgFailed;
@@ -57,6 +60,9 @@ export default function LecturerCard({ lecturer }) {
             </ul>
           </div>
         )}
+        <Link to={`/lecturers/${lecturer.id}`} className="toggle-btn">
+          Открыть страницу лектора
+        </Link>
       </div>
     </div>
   );

@@ -1,19 +1,24 @@
-import React, { useState } from 'react';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import About from './components/About';
-import Partners from './components/Partners';
-import Lecturers from './components/Lecturers';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import LecturersPage from './pages/LecturersPage';
+import LecturerDetailPage from './pages/LecturerDetailPage';
+import AboutPage from './pages/AboutPage';
+import PartnersPage from './pages/PartnersPage';
+import NotFound from './pages/NotFound';
 
 export default function App() {
-  const [page, setPage] = useState('Главная');
   return (
-    <div className="app">
-      <Header currentPage={page} setPage={setPage} />
-      {page === 'Главная' && (<><Hero /><About /><Partners /><Lecturers /></>)}
-      {page === 'Партнеры' && <Partners />}
-      {page === 'О нас' && <About />}
-      {page === 'Лекторы' && <Lecturers />}
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/lecturers" element={<LecturersPage />} />
+        <Route path="/lecturers/:id" element={<LecturerDetailPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/partners" element={<PartnersPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
