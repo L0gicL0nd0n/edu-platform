@@ -1,18 +1,26 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
 
-export default function Header({ currentPage, setPage }) {
-  const links = ['Главная', 'Партнеры', 'О нас', 'Лекторы'];
+const links = [
+  { label: 'Главная', to: '/' },
+  { label: 'Партнеры', to: '/partners' },
+  { label: 'О нас', to: '/about' },
+  { label: 'Лекторы', to: '/lecturers' },
+];
+
+export default function Header() {
   return (
     <header className="header">
       <nav className="nav">
         {links.map((link) => (
-          <button
-            key={link}
-            className={`nav-link ${currentPage === link ? 'active' : ''}`}
-            onClick={() => setPage(link)}
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.to === '/'}
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
-            {link}
-          </button>
+            {link.label}
+          </NavLink>
         ))}
       </nav>
     </header>
