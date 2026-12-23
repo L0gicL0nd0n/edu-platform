@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="hero-content">
         <div className="hero-image">
           <img
-            src="https://source.unsplash.com/800x600/?classroom,lecture"
+            src={process.env.PUBLIC_URL + '/hero.jpg'}
             alt="Лекция"
             className="hero-img"
             onError={(e) => {
