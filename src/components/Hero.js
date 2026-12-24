@@ -6,7 +6,9 @@ export default function Hero() {
       <div className="hero-top-banner">
         <span className="banner-icon">A</span>
         <p>Более 500 студентов уже учатся с нами. Найди своего лектора сегодня!</p>
-        <button className="banner-btn">Подобрать курс</button>
+        import { Link } from 'react-router-dom';
+// replace the <button className="banner-btn">...</button> with:
+<Link to="/lecturers" className="banner-btn">Подобрать курс</Link>
       </div>
 
       <div className="hero-content">

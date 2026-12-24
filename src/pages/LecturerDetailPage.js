@@ -41,6 +41,12 @@ export default function LecturerDetailPage() {
             {lecturer.tariffs.map((t) => (
               <li key={t.label}>{t.label}: <strong>{t.price}</strong></li>
             ))}
+            <a
+  className="toggle-btn"
+  href={`mailto:info@edu-platform.example?subject=${encodeURIComponent('Запись к лектору: ' + lecturer.name)}`}
+>
+  Записаться на занятие
+</a>
           </ul>
         </div>
       </div>

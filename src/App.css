@@ -254,3 +254,5 @@ body {
   object-fit: cover;
   display: block;
 }
+.banner-btn, .toggle-btn { text-decoration: none; display: inline-block; }
+.lecturer-info .toggle-btn { margin: 8px 8px 0 0; }
